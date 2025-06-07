@@ -178,7 +178,7 @@
                         <div class="about-item style2">
                             <div class="about-item_centent">
                                 <h5 class="box-title"><span class="text-theme">QAL 2</span> Certified</h5>
-                                <p class="about-item_text">Successfully passed international standard QAL 2 assessments.</p>
+                                <p class="about-item_text">Successfully with international standard QAL 2 assessments.</p>
                             </div>
                         </div>
                         <div class="about-item style2">
