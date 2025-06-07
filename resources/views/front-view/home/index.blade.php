@@ -172,7 +172,7 @@
 
                         Supported by a fully skilled Indonesian workforce, ADMIRAL ensures reliable after-sales service. We source raw materials both locally and internationally to maintain quality.
 
-                        ADMIRAL has successfully passed the QAL 2 assessment and is officially connected with Indonesia’s Ministry of Environment, affirming our compliance with international standards.</p>
+                        ADMIRAL has successfully standart with the QAL 2 assessment and is officially connected with Indonesia’s Ministry of Environment, affirming our compliance with international standards.</p>
 
                     <div class="about-item-wrap">
                         <div class="about-item style2">
