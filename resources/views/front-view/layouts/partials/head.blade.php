@@ -128,4 +128,28 @@
         object-position: center !important;
         background-color: #f8f8f8 !important;
     }
+    .company-building-showcase {
+        width: 100%;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 12px 35px rgba(15, 23, 42, 0.08);
+        background-color: #f8f8f8;
+    }
+    .company-building-showcase img {
+        width: 100%;
+        height: 480px;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+    }
+    @media (max-width: 991.98px) {
+        .company-building-showcase img {
+            height: 320px;
+        }
+    }
+    @media (max-width: 575.98px) {
+        .company-building-showcase img {
+            height: 220px;
+        }
+    }
 </style>

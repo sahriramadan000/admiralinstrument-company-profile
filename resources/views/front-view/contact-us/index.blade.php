@@ -34,35 +34,54 @@
                             <div class="contact-info_icon"><i class="fa-light fa-location-dot"></i></div>
                             <div class="media-body">
                                 <p class="contact-info_label">Our Address</p>
-                                <a href="https://www.google.com/maps" class="contact-info_link">PT. Sukses Analitika Instrumen, Kavling pesona lembah Cidahu No.1 Blok A, Tanimulya, Ngamprah, Bandung Barat, Jawa Barat, Indonesia.</a>
+                                <a href="{{ $contact->maps_url ?: 'https://www.google.com/maps' }}" target="_blank" rel="noopener noreferrer" class="contact-info_link">{{ $contact->address }}</a>
                             </div>
                         </div>
                         <div class="contact-info">
                             <div class="contact-info_icon"><i class="fa-light fa-phone"></i></div>
                             <div class="media-body">
                                 <p class="contact-info_label">Contact Number</p>
-                                <a href="tel:+622184346917" class="contact-info_link">Mobile: +62 21-8434-6917</a>
-                                <a href="mailto:sales@admiralinstrument.com" class="contact-info_link">Email: sales@admiralinstrument.com</a>
+                                <a href="tel:{{ $contact->phone_href }}" class="contact-info_link">Mobile: {{ $contact->phone }}</a>
+                                <a href="mailto:{{ $contact->email }}" class="contact-info_link">Email: {{ $contact->email }}</a>
+                                @if (!empty($contact?->whatsapp_url))
+                                    <a href="{{ $contact->whatsapp_url }}" target="_blank" rel="noopener noreferrer" class="contact-info_link">WhatsApp: {{ $contact->whatsapp_display }}</a>
+                                @endif
                             </div>
                         </div>
+                        @if (!empty($contact?->working_hours_weekday) || !empty($contact?->working_hours_weekend))
                         <div class="contact-info">
                             <div class="contact-info_icon"><i class="fa-light fa-clock"></i></div>
                             <div class="media-body">
                                 <p class="contact-info_label">Working Hours</p>
-                                <span class="contact-info_link">Monday - Saturday: 8:00 - 17:00</span>
-                                <span class="contact-info_link">Sunday: <span class="text-theme">Closed</span></span>
+                                @if (!empty($contact?->working_hours_weekday))
+                                    <span class="contact-info_link">{{ $contact->working_hours_weekday }}</span>
+                                @endif
+                                @if (!empty($contact?->working_hours_weekend))
+                                    @php
+                                        $weekendParts = explode(':', $contact->working_hours_weekend, 2);
+                                    @endphp
+                                    @if (count($weekendParts) === 2)
+                                        <span class="contact-info_link">{{ trim($weekendParts[0]) }}: <span class="text-theme">{{ trim($weekendParts[1]) }}</span></span>
+                                    @else
+                                        <span class="contact-info_link">{{ $contact->working_hours_weekend }}</span>
+                                    @endif
+                                @endif
                             </div>
                         </div>
+                        @endif
                     </div>
                 </div>
                 <div class="col-xl-8 col-lg-6">
+                    @if (!empty($contact?->maps_embed_url))
                     <div class="contact-map">
-                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3961.2960359121507!2d107.53117861775064!3d-6.855076183553069!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e68e5cebeffcb81%3A0x9b44baef5f7cec7f!2sPesona%20Lembah%20Cidahu%20No.1!5e0!3m2!1sid!2sid!4v1746814869987!5m2!1sid!2sid" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                        <iframe src="{{ $contact->maps_embed_url }}" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                     </div>
+                    @endif
                 </div>
             </div>
         </div>
     </div>
+    @include('front-view.layouts.partials.company-image-section')
     <!--==============================
     Contact Area
     ==============================-->

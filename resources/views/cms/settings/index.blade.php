@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('cms.layouts.app')
 
 @section('style')
 
@@ -43,7 +43,7 @@
                                     <small class="text-muted">Nomor Identifikasi Karyawan </small>
                                 </div>
                                 <div class="col-lg-8">
-                                    <h5 class="text-end mb-0">{{ Auth::user()->nip }}</>
+                                    <h5 class="text-end mb-0">{{ Auth::user()->nip }}</h5>
                                 </div>
                             </div>
                             <hr>
@@ -53,7 +53,7 @@
                                     <small class="text-muted">Identitas Pengguna dalam Sistem </small>
                                 </div>
                                 <div class="col-lg-8">
-                                    <h5 class="text-end mb-0">{{ Auth::user()->name }}</>
+                                    <h5 class="text-end mb-0">{{ Auth::user()->name }}</h5>
                                 </div>
                             </div>
                             <hr>
@@ -63,7 +63,7 @@
                                     <small class="text-muted">Nama Unik untuk Identifikasi Akun </small>
                                 </div>
                                 <div class="col-lg-8">
-                                    <h5 class="text-end mb-0">{{ Auth::user()->username }}</>
+                                    <h5 class="text-end mb-0">{{ Auth::user()->username }}</h5>
                                 </div>
                             </div>
                             <hr>
@@ -73,7 +73,7 @@
                                     <small class="text-muted">Alamat Elektronik untuk Komunikasi dan Verifikasi </small>
                                 </div>
                                 <div class="col-lg-8">
-                                    <h5 class="text-end mb-0">{{ Auth::user()->email }}</>
+                                    <h5 class="text-end mb-0">{{ Auth::user()->email }}</h5>
                                 </div>
                             </div>
                             <hr>
@@ -83,12 +83,12 @@
                                     <small class="text-muted">Izin dan Tanggung Jawab Pengguna dalam Sistem </small>
                                 </div>
                                 <div class="col-lg-8">
-                                    <h5 class="text-end mb-0">{{ Auth::user()->getRoleNames()[0] }}</>
+                                    <h5 class="text-end mb-0">{{ Auth::user()->getRoleNames()->first() ?? '-' }}</h5>
                                 </div>
                             </div>
                             <hr>
                             <div class="d-flex justify-content-end mt-3">
-                                <a href="{{ route('edit-user-profile') }}" class="btn btn-warning">Edit Pengguna</a>
+                                <a href="{{ route('cms.edit-user-profile') }}" class="btn btn-warning">Edit Pengguna</a>
                             </div>
                         </div>
                     </div>

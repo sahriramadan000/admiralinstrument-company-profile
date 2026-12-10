@@ -59,4 +59,5 @@ About Area
         </div>
     </div>
 </div>
+@include('front-view.layouts.partials.company-image-section')
 @endsection

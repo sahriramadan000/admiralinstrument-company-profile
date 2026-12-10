@@ -89,6 +89,17 @@
             </a>
         </li>
 
+        @can('contact-setting-view')
+        <li class="nav-item">
+            <a class="nav-link" href="{{ route('cms.contact-settings.index') }}">
+                <span class="nav-icon">
+                    <iconify-icon icon="solar:phone-calling-broken"></iconify-icon>
+                </span>
+                <span class="nav-text"> Pengaturan Kontak </span>
+            </a>
+        </li>
+        @endcan
+
         <li class="nav-item">
             <a class="nav-link" href="{{ route('cms.users.index') }}">
                 <span class="nav-icon">

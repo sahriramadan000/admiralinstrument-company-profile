@@ -15,7 +15,7 @@
                             </div>
                             <div class="info-card_content">
                                 <p class="info-card_text">Call Us Any Time:</p>
-                                <a href="tel:+622184346917" class="info-card_link">+62 21-8434-6917</a>
+                                <a href="tel:{{ $contact->phone_href }}" class="info-card_link">{{ $contact->phone }}</a>
                             </div>
                         </div>
                         <div class="info-card">
@@ -24,7 +24,7 @@
                             </div>
                             <div class="info-card_content">
                                 <p class="info-card_text">Email Us:</p>
-                                <a href="mailto:sales@admiralinstrument.com" class="info-card_link">sales@admiralinstrument.com</a>
+                                <a href="mailto:{{ $contact->email }}" class="info-card_link">{{ $contact->email }}</a>
                             </div>
                         </div>
                         <div class="info-card">
@@ -33,7 +33,7 @@
                             </div>
                             <div class="info-card_content">
                                 <span class="info-card_label">Location Address:</span>
-                                <p class="info-card_link">Jawa Barat, Indonesia</p>
+                                <p class="info-card_link">{{ $contact->short_address ?: $contact->address }}</p>
                             </div>
                         </div>
                     </div>

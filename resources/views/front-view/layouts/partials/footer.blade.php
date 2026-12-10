@@ -10,10 +10,21 @@
                             </div>
                             <p class="about-text">ADMIRAL is a reliable Indonesian brand focused on delivering innovative measurement solutions that meet international standards.</p>
                             <div class="th-social">
-                                <a href="https://www.facebook.com/"><i class="fab fa-facebook-f"></i></a>
-                                <a href="https://www.twitter.com/"><i class="fab fa-twitter"></i></a>
-                                <a href="https://www.linkedin.com/"><i class="fab fa-linkedin-in"></i></a>
-                                <a href="https://www.whatsapp.com/"><i class="fab fa-whatsapp"></i></a>
+                                @if (!empty($contact?->facebook_url))
+                                    <a href="{{ $contact->facebook_url }}" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
+                                @endif
+                                @if (!empty($contact?->twitter_url))
+                                    <a href="{{ $contact->twitter_url }}" target="_blank" rel="noopener noreferrer"><i class="fab fa-twitter"></i></a>
+                                @endif
+                                @if (!empty($contact?->linkedin_url))
+                                    <a href="{{ $contact->linkedin_url }}" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin-in"></i></a>
+                                @endif
+                                @if (!empty($contact?->instagram_url))
+                                    <a href="{{ $contact->instagram_url }}" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+                                @endif
+                                @if (!empty($contact?->whatsapp_url))
+                                    <a href="{{ $contact->whatsapp_url }}" target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp"></i></a>
+                                @endif
                             </div>
                         </div>
                     </div>
@@ -38,11 +49,11 @@
                         <h3 class="widget_title">Contact Us</h3>
                         <div class="th-widget-about">
                             <h4 class="footer-info-title">Address Location</h4>
-                            <p class="footer-info"><i class="fas fa-map-marker-alt"></i>PT. Sukses Analitika Instrumen, Kavling pesona lembah Cidahu No.1 Blok A, Tanimulya, Ngamprah, Bandung Barat, Jawa Barat, Indonesia.</p>
+                            <p class="footer-info"><i class="fas fa-map-marker-alt"></i>{{ $contact->address }}</p>
                             <h4 class="footer-info-title">Phone Number</h4>
-                            <p class="footer-info"><i class="fa-sharp fa-solid fa-phone"></i><a class="text-inherit" href="tel:+622184346917">+62 21-8434-6917</a></p>
+                            <p class="footer-info"><i class="fa-sharp fa-solid fa-phone"></i><a class="text-inherit" href="tel:{{ $contact->phone_href }}">{{ $contact->phone }}</a></p>
                             <h4 class="footer-info-title">Email Address</h4>
-                            <p class="footer-info"><i class="fas fa-envelope"></i><a class="text-inherit" href="mailto:sales@admiralinstrument.com">sales@admiralinstrument.com</a></p>
+                            <p class="footer-info"><i class="fas fa-envelope"></i><a class="text-inherit" href="mailto:{{ $contact->email }}">{{ $contact->email }}</a></p>
                         </div>
                     </div>
                 </div>

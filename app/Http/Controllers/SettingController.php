@@ -11,6 +11,6 @@ class SettingController extends Controller
     {
         $data['page_title'] = 'Pengaturan';
         $data['sub_title'] = 'Kelola detail dan preferensi pribadi Anda di sini.';
-        return view('settings.index', $data);
+        return view('cms.settings.index', $data);
     }
 }

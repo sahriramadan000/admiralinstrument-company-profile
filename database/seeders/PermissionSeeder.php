@@ -61,6 +61,10 @@ class PermissionSeeder extends Seeder
             'project-create',
             'project-edit',
             'project-delete',
+
+            // Contact Setting
+            'contact-setting-view',
+            'contact-setting-edit',
         ];
 
         // Looping and Inserting Array's Permissions into Permission Table

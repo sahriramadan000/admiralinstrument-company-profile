@@ -1,9 +1,10 @@
-<?php
+    <?php
 
 use App\Http\Controllers\ForgotPasswordController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\Auth\LoginNewController;
+use App\Http\Controllers\ContactSettingController;
 use App\Http\Controllers\DahsboardController;
 use App\Http\Controllers\ProductCategoryController;
 use App\Http\Controllers\ProductController;
@@ -88,6 +89,8 @@ Route::prefix('cms')->name('cms.')->group(function () {
 
         Route::get('/dashboard', [DahsboardController::class, 'index'])->name('dashboard');
         Route::get('/settings', [SettingController::class, 'index'])->name('settings');
+        Route::get('/contact-settings', [ContactSettingController::class, 'index'])->name('contact-settings.index');
+        Route::put('/contact-settings', [ContactSettingController::class, 'update'])->name('contact-settings.update');
 
         // Resources Collection
         Route::resources([
